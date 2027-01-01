@@ -1,0 +1,6 @@
+{
+  "name": "M.I.K.I.",
+  "description": "Personal live voice and video work assistant with calm conversational guidance, real-time visual review, and live web search.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
