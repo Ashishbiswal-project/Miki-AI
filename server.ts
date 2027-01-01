@@ -286,6 +286,12 @@ wss.on("connection", async (clientWs: AliveWebSocket, req) => {
               ? String((event as { message: unknown }).message)
               : "Live voice stream interrupted.";
           sendJson(clientWs, { type: "error", message: extractErrorMessage(new Error(messageText)) });
+          // An upstream error leaves the browser socket open otherwise, so the
+          // client keeps streaming into a session that can no longer respond.
+          closeSession();
+          if (clientWs.readyState === WebSocket.OPEN) {
+            clientWs.close(1011, "Upstream live session error");
+          }
         },
         onclose: (event: unknown) => {
           if (closed) return;
